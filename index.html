@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wikipedia Search</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-primary text-white py-4 mb-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="mb-0">
+                        <i class="fab fa-wikipedia-w me-2"></i>
+                        Wikipedia Search
+                    </h1>
+                    <p class="mb-0 mt-1 text-light">Discover knowledge instantly</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <small class="text-light">Powered by Wikipedia API</small>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Search Section -->
+        <section class="search-section mb-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow-sm">
+                        <div class="card-body p-4">
+                            <form id="searchForm" class="search-form">
+                                <div class="input-group input-group-lg">
+                                    <span class="input-group-text bg-light">
+                                        <i class="fas fa-search text-muted"></i>
+                                    </span>
+                                    <input 
+                                        type="text" 
+                                        id="searchInput" 
+                                        class="form-control" 
+                                        placeholder="Search Wikipedia articles... (e.g., JavaScript, Albert Einstein)"
+                                        autocomplete="off"
+                                        required
+                                    >
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-search me-1"></i>
+                                        Search
+                                    </button>
+                                </div>
+                                <div class="form-text mt-2">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Try searching for topics like "Artificial Intelligence", "Climate Change", or "Space Exploration"
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <section id="loadingSection" class="loading-section text-center d-none">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card shadow-sm">
+                        <div class="card-body py-5">
+                            <div class="spinner-border text-primary mb-3" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <h5 class="text-muted">Searching Wikipedia...</h5>
+                            <p class="text-muted small mb-0">Please wait while we fetch the latest information</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error State -->
+        <section id="errorSection" class="error-section d-none">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="alert alert-danger shadow-sm" role="alert">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-exclamation-triangle me-3 fs-4"></i>
+                            <div>
+                                <h5 class="alert-heading mb-1">Search Error</h5>
+                                <p class="mb-0" id="errorMessage">Something went wrong. Please try again.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- No Results State -->
+        <section id="noResultsSection" class="no-results-section d-none">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="alert alert-info shadow-sm" role="alert">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-search me-3 fs-4"></i>
+                            <div>
+                                <h5 class="alert-heading mb-1">No Results Found</h5>
+                                <p class="mb-0">We couldn't find any articles matching your search. Try different keywords or check your spelling.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section">
+            <div class="row">
+                <div class="col-12">
+                    <div id="searchResults" class="search-results">
+                        <!-- Dynamic content will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Welcome Section (shown initially) -->
+        <section id="welcomeSection" class="welcome-section">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body text-center py-5">
+                            <i class="fab fa-wikipedia-w text-primary mb-4" style="font-size: 4rem;"></i>
+                            <h3 class="text-muted mb-3">Welcome to Wikipedia Search</h3>
+                            <p class="text-muted mb-4">
+                                Search millions of articles from Wikipedia instantly. Get summaries, descriptions, 
+                                and links to full articles on any topic you're curious about.
+                            </p>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="feature-item">
+                                        <i class="fas fa-bolt text-primary mb-2"></i>
+                                        <h6>Instant Results</h6>
+                                        <small class="text-muted">Real-time search with no page reloads</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="feature-item">
+                                        <i class="fas fa-mobile-alt text-primary mb-2"></i>
+                                        <h6>Responsive Design</h6>
+                                        <small class="text-muted">Works perfectly on all devices</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="feature-item">
+                                        <i class="fas fa-external-link-alt text-primary mb-2"></i>
+                                        <h6>Direct Links</h6>
+                                        <small class="text-muted">Quick access to full Wikipedia articles</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 bg-light border-top">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <p class="mb-0 text-muted">
+                        <small>
+                            <i class="fas fa-info-circle me-1"></i>
+                            Content sourced from 
+                            <a href="https://www.wikipedia.org" target="_blank" class="text-decoration-none">Wikipedia</a> 
+                            via their public API. All content is available under Creative Commons licenses.
+                        </small>
+                    </p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <small class="text-muted">
+                        Built with ❤️ using JavaScript & Bootstrap
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="js/app.js"></script>
+</body>
+</html>
