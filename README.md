@@ -1,5 +1,12 @@
 # Wikipedia Search Web Application
 
+## Quick start
+
+No package install or build step is required. From the repository root, run `python -m http.server 8000` (use `py -m http.server 8000` on Windows if needed), then open `http://localhost:8000/` and search for a term such as “Hyderabad”.
+
+You need an internet connection for live Wikipedia results and the CDN-hosted styles.
+
+
 A modern, responsive web application that allows users to search Wikipedia articles instantly using JavaScript and the Wikipedia REST API. Built with vanilla JavaScript, Bootstrap 5, and custom CSS for a clean, user-friendly experience.
 
 ## 🚀 Features
